@@ -13,7 +13,7 @@
 
   <groupId>com.davidskyspace</groupId>
   <artifactId>java-clean-arch-template</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>1.0.0</version>
   <name>java-clean-arch-template</name>
   <description>Clean Architecture template for Spring Boot (Domain / Application / Infrastructure / Interfaces)</description>
   <licenses>

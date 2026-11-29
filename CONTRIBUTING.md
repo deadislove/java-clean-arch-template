@@ -50,6 +50,17 @@ One thing worth knowing if you touch the archetype copy directly: the archetype'
 - Prefer no comments. Where one exists, it should explain something non-obvious (a constraint, a tradeoff, a reason), not restate what the code already says.
 - New behavior gets a test at the layer it belongs to: pure use case logic gets a Mockito-based unit test with no Spring context; persistence changes get a `@DataJpaTest`; anything touching the HTTP contract gets an end-to-end test.
 
+## Versioning
+
+This repo has two version numbers that don't move together:
+
+- The root `pom.xml` version is the template's own version. Bump it for changes to the reference app itself: the `User`/`Product` example code, shared patterns (`Result<T>`, `ApiResponse<T>`, etc.), docs, or CI.
+- `archetype/pom.xml`'s version is what `-DarchetypeVersion` and `create-project.sh` resolve against. Bump it specifically when the archetype copy under `archetype-resources/` changes, since that's the only thing that affects what a newly generated project looks like. Changing `archetype-resources/` without bumping this version means `mvn archetype:generate` keeps producing the old output until someone runs `mvn install` against the new one.
+
+Both follow [Semantic Versioning](https://semver.org/): MAJOR is something that breaks an existing adopter's expectations (a renamed core class, a changed package layout, a `create-project.sh` argument that no longer means what it used to); MINOR is a backward-compatible addition (a new bounded context example, a new CI check, new docs); PATCH is a fix that doesn't change behavior anyone should be relying on.
+
+Release tags are `vMAJOR.MINOR.PATCH` against the root `pom.xml` version (e.g. `v1.0.0`). Update [`CHANGELOG.md`](CHANGELOG.md) alongside any version bump.
+
 ## Submitting a change
 
 1. Open an issue first for anything bigger than a small fix, so the approach can be discussed before the code is written.
